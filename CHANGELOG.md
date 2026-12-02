@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.5](https://github.com/compliance-framework/plugin-github-repositories-policies/compare/v0.7.4...v0.7.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump opa to v1.22.0 ([#23](https://github.com/compliance-framework/plugin-github-repositories-policies/issues/23)) ([7ec5a2c](https://github.com/compliance-framework/plugin-github-repositories-policies/commit/7ec5a2c98172775b137ed1d92d1af586436a4e5c))
+
 ## [0.7.4](https://github.com/compliance-framework/plugin-github-repositories-policies/compare/v0.7.3...v0.7.4) (2026-10-28)
 
 
