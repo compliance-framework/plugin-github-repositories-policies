@@ -82,3 +82,15 @@ test_violation_when_success_has_higher_id_but_earlier_created_at if {
 	violations := policy.violation with input as inp
 	violations[{"id": "failed_deployment_unresolved", "remarks": "Deployment 42 failed and has no later successful deployment to the same environment."}]
 }
+
+test_not_skipped_when_every_deployment_failed if {
+	inp := {
+		"settings": {"full_name": "org/repo"},
+		"failed_deployments": [{"deployment": {"id": 42, "environment": "production"}, "statuses": [{"state": "failure"}]}],
+		"deployments": null,
+	}
+
+	not policy.skip_reason with input as inp
+	violations := policy.violation with input as inp
+	count(violations) == 1
+}

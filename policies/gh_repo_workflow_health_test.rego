@@ -91,3 +91,20 @@ test_description_includes_counts if {
 	desc := policy.description with input as inp
 	contains(desc, "[2/4 - tolerance 20%]")
 }
+
+test_runs_without_a_conclusion_do_not_count if {
+	inp := {"workflow_runs": [
+		{"status": "completed", "conclusion": "success"},
+		{"status": "in_progress"},
+		{"status": "queued", "conclusion": null},
+	]}
+
+	violations := policy.violation with input as inp
+	count(violations) == 0
+	desc := policy.description with input as object.union(inp, {"settings": {"full_name": "org/repo"}})
+	contains(desc, "[1/1 - ")
+}
+
+test_skip_when_no_run_is_completed if {
+	policy.skip_reason != "" with input as {"workflow_runs": [{"status": "in_progress"}]}
+}

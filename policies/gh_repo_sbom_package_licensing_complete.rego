@@ -1,9 +1,14 @@
 package compliance_framework.sbom_package_licensing_complete
 
-sbom := input.sbom.sbom
+# null when the repository has no SBOM: input.sbom is null then, and input.sbom.sbom undefined.
+sbom := object.get(input, ["sbom", "sbom"], null)
 
 pkg_missing_license(pkg) if {
-	pkg.licenseConcluded == null
+	object.get(pkg, "licenseConcluded", null) == null
+}
+
+pkg_missing_license(pkg) if {
+	pkg.licenseConcluded == ""
 }
 
 pkg_missing_license(pkg) if {

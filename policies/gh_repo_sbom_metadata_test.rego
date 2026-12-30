@@ -28,3 +28,9 @@ test_spdx_22_ok if {
 	v := count(policy.violation) with input as inp
 	v == 0
 }
+
+test_violation_when_repository_has_no_sbom if {
+	violations := policy.violation with input as {"settings": {"full_name": "org/repo"}, "sbom": null}
+	count(violations) == 1
+	violations[{"id": "sbom_absent"}]
+}

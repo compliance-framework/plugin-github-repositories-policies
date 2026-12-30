@@ -23,6 +23,7 @@ description := "Failed or errored deployments must be followed by a later succes
 
 skip_reason := "Repository does not have any deployments, so failed deployment tracking cannot be evaluated." if {
 	count(deployments) == 0
+	count(failed_deployments) == 0
 }
 
 risk_templates := [{

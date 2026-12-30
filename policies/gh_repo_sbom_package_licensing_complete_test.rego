@@ -20,3 +20,17 @@ test_all_packages_have_license_ok if {
 	v := count(policy.violation) with input as inp
 	v == 0
 }
+
+test_violation_when_repository_has_no_sbom if {
+	violations := policy.violation with input as {"settings": {"full_name": "org/repo"}, "sbom": null}
+	count(violations) == 1
+	violations[{"id": "sbom_absent"}]
+}
+
+test_violation_when_license_is_left_out_or_empty if {
+	every pkg in [{"name": "a"}, {"name": "a", "licenseConcluded": ""}] {
+		violations := policy.violation with input as {"settings": {"full_name": "org/repo"}, "sbom": {"sbom": {"packages": [pkg]}}}
+		count(violations) == 1
+		violations[{"id": "package_missing_license"}]
+	}
+}

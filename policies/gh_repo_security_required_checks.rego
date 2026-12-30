@@ -42,17 +42,24 @@ repo_has_security_required_check if {
 	security_check_name(context)
 }
 
+# The plugin gives the required checks of each branch by the branch's name. A single object without
+# branches is accepted too.
+required_check_sets := [checks |
+	some checks in array.concat([required_status_checks], [set | some set in required_status_checks])
+	is_object(checks)
+]
+
 required_check_contexts := {context |
-	is_object(required_status_checks)
-	checks := object.get(required_status_checks, "checks", [])
+	some set in required_check_sets
+	checks := object.get(set, "checks", [])
 	is_array(checks)
 	some check in checks
 	is_object(check)
 	context := object.get(check, "context", "")
 	context != ""
 } | {context |
-	is_object(required_status_checks)
-	contexts := object.get(required_status_checks, "contexts", [])
+	some set in required_check_sets
+	contexts := object.get(set, "contexts", [])
 	is_array(contexts)
 	some context in contexts
 	is_string(context)
