@@ -12,6 +12,7 @@ risk_templates := [
 		"statement": "An SBOM with missing or invalid metadata (wrong SPDX version, missing namespace, or absent) cannot be reliably processed by vulnerability scanners, license checkers, or compliance tooling. This creates blind spots in the software supply chain and may prevent meeting regulatory SBOM requirements.",
 		"likelihood_hint": "moderate",
 		"impact_hint": "moderate",
+		"violation_ids": ["sbom_absent", "sbom_invalid_spdx_version", "sbom_missing_namespace"],
 		"threat_refs": [
 			{
 				"system": "https://cwe.mitre.org",
