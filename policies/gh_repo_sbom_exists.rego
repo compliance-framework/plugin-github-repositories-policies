@@ -8,6 +8,7 @@ risk_templates := [{
 	"statement": "Without an SBOM, the complete set of software components and their versions is unknown. This prevents vulnerability scanning, license compliance checks, and incident response when a new CVE is disclosed. Operators cannot determine whether their software is affected by known vulnerabilities without a component inventory.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "high",
+	"violation_ids": ["sbom_absent", "sbom_has_no_packages"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

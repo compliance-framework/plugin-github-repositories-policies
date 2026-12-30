@@ -22,6 +22,7 @@ risk_templates := [{
 	"statement": "A high workflow failure rate beyond the allowed tolerance indicates that automated quality gates are not reliably passing. This suggests either that defective code is frequently being introduced, that the CI/CD pipeline itself is broken, or that required checks are being bypassed. Persistent failures erode trust in automated controls and increase the likelihood of defective or vulnerable changes reaching production.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "moderate",
+	"violation_ids": ["unhealthy_workflow_runs"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

@@ -6,6 +6,7 @@ risk_templates := [{
 	"statement": "Without Dependabot security updates enabled, the repository will not automatically receive pull requests for dependencies with known CVEs. This means vulnerable dependencies can persist indefinitely, increasing the attack surface and the time-to-remediation window for exploitable vulnerabilities in the software supply chain.",
 	"likelihood_hint": "high",
 	"impact_hint": "high",
+	"violation_ids": ["dependabot_security_updates_disabled"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

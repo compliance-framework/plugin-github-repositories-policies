@@ -23,6 +23,7 @@ risk_templates := [{
 	"statement": "Including packages with non-commercial, source-available, or proprietary licenses in a software product can expose the organization to legal liability, prevent redistribution, and create compliance failures. Licenses like BUSL, SSPL, or PolyForm Noncommercial restrict commercial use and may conflict with the project's own open source license.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "high",
+	"violation_ids": ["sbom_absent", "banned_license_present"],
 	"threat_refs": [{
 		"system": "https://cwe.mitre.org",
 		"external_id": "CWE-1059",

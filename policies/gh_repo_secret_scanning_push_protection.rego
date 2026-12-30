@@ -6,6 +6,7 @@ risk_templates := [{
 	"statement": "Without push protection, developers can push commits containing secrets (API keys, tokens, certificates) even when those patterns are recognized by secret scanning. Push protection is the only control that prevents secrets from entering the repository in the first place. Reactive detection after the fact leaves a window during which credentials are exposed and potentially harvested.",
 	"likelihood_hint": "high",
 	"impact_hint": "high",
+	"violation_ids": ["push_protection_disabled"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

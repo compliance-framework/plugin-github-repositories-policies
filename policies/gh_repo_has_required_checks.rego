@@ -13,6 +13,7 @@ risk_templates := [{
 	"statement": "Without required status checks, pull requests can be merged regardless of whether automated tests, security scans, or build verifications have passed or even run. This allows broken, vulnerable, or non-compliant code to enter protected branches and potentially reach production without any automated quality gate.",
 	"likelihood_hint": "high",
 	"impact_hint": "high",
+	"violation_ids": ["no_required_checks"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",
