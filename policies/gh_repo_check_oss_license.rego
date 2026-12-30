@@ -6,6 +6,7 @@ risk_templates := [{
 	"statement": "A repository without a recognized open source license, or with a proprietary/non-commercial license, creates legal ambiguity for users, contributors, and downstream consumers. Organizations relying on unlicensed or non-OSI-approved software may face unexpected license violations, litigation, or inability to redistribute the software. This also undermines supply chain transparency.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "high",
+	"violation_ids": ["non_compliant_license"],
 	"threat_refs": [{
 		"system": "https://cwe.mitre.org",
 		"external_id": "CWE-1059",

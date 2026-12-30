@@ -6,6 +6,7 @@ risk_templates := [{
 	"statement": "Without any branch protection rules, any contributor with write access can force-push directly to main/master, rewrite history, delete branches, or merge code without review. This eliminates all code review gates and allows malicious or erroneous changes to reach production without oversight.",
 	"likelihood_hint": "high",
 	"impact_hint": "high",
+	"violation_ids": ["no_protected_branch"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

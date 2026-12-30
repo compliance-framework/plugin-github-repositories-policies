@@ -36,6 +36,7 @@ risk_templates := [{
 	"statement": "Packages with missing, NONE, or NOASSERTION license values in the SBOM cannot be assessed for license compliance. This creates legal blind spots where proprietary, viral, or incompatible licensed components may be present in the software without detection, exposing the organization to compliance violations and legal risk.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "moderate",
+	"violation_ids": ["sbom_absent", "package_missing_license"],
 	"threat_refs": [{
 		"system": "https://cwe.mitre.org",
 		"external_id": "CWE-1059",

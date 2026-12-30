@@ -6,6 +6,7 @@ risk_templates := [{
 	"statement": "Without secret scanning, API keys, tokens, passwords, and other credentials accidentally committed to the repository will persist undetected in the git history. Exposed secrets can be harvested by attackers with repository access or via public repository indexing, leading to account takeover, data breaches, and supply chain compromise.",
 	"likelihood_hint": "high",
 	"impact_hint": "high",
+	"violation_ids": ["secret_scanning_disabled"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",
