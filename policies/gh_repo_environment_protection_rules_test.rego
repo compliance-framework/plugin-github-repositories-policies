@@ -26,6 +26,15 @@ test_skip_when_no_environments_and_no_policy_data if {
 	policy.skip_reason != "" with input as inp
 }
 
+test_skip_when_environments_could_not_be_read if {
+	every inp in [{}, {"environments": null}] {
+		every names in [[], ["production"]] {
+			contains(policy.skip_reason, "not available") with input as inp with data.environment_names as names # regal ignore:unresolved-reference
+			count(policy.violation) == 0 with input as inp with data.environment_names as names # regal ignore:unresolved-reference
+		}
+	}
+}
+
 test_violation_when_expected_environment_missing if {
 	inp := {"environments": []}
 

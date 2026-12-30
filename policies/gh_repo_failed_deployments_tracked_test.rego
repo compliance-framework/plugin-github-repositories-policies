@@ -61,7 +61,7 @@ test_skip_when_no_deployments if {
 		"deployments": [],
 	}
 
-	policy.skip_reason != "" with input as inp
+	contains(policy.skip_reason, "does not have any") with input as inp
 }
 
 test_skip_when_deployments_null if {
@@ -70,7 +70,7 @@ test_skip_when_deployments_null if {
 		"deployments": null,
 	}
 
-	policy.skip_reason != "" with input as inp
+	contains(policy.skip_reason, "not available") with input as inp
 }
 
 test_violation_when_success_has_higher_id_but_earlier_created_at if {
