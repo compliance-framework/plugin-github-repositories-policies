@@ -1,6 +1,7 @@
 package compliance_framework.sbom_banned_licenses
 
-sbom := input.sbom.sbom
+# null when the repository has no SBOM: input.sbom is null then, and input.sbom.sbom undefined.
+sbom := object.get(input, ["sbom", "sbom"], null)
 
 banned_licenses := {
 	# Non-commercial or proprietary/source-available licenses

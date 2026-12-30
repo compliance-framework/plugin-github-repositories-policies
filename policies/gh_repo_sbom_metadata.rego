@@ -1,6 +1,7 @@
 package compliance_framework.sbom_metadata
 
-sbom := input.sbom.sbom
+# null when the repository has no SBOM: input.sbom is null then, and input.sbom.sbom undefined.
+sbom := object.get(input, ["sbom", "sbom"], null)
 
 default max_age_days := 90
 

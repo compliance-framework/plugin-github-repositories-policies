@@ -1,6 +1,11 @@
 package compliance_framework.workflow_health
 
-total := count(input.workflow_runs)
+# A run that is queued or in progress has no conclusion yet, so it counts neither way.
+total := count([x |
+	some x in input.workflow_runs
+	not object.get(x, "conclusion", null) in {null, ""}
+])
+
 passed := count([x |
 	some x in input.workflow_runs
 	x.conclusion == "success"
@@ -12,7 +17,7 @@ title := sprintf("Does repository %s have healthy workflow runs?", [input.settin
 description := sprintf("All repositories must have healthy workflow runs. [%d/%d - tolerance %d%%]", [passed, total, tolerance * 100])
 remarks := sprintf("All repositories must have healthy workflow runs. Healthy workflow runs are calculated with a tolerance of %d%%", [tolerance * 100])
 
-skip_reason := "Repository does not have any workflow runs, so workflow health cannot be evaluated." if {
+skip_reason := "Repository does not have any completed workflow runs, so workflow health cannot be evaluated." if {
 	total == 0
 }
 

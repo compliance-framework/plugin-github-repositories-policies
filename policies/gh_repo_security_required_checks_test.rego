@@ -66,3 +66,28 @@ test_skip_when_no_rules_to_evaluate if {
 
 	policy.skip_reason != "" with input as inp
 }
+
+test_pass_when_a_branch_requires_a_security_check if {
+	inp := {
+		"protected_branches": ["main", "release"],
+		"required_status_checks": {
+			"main": {"strict": true, "checks": [{"context": "build"}]},
+			"release": {"strict": false, "checks": [{"context": "CodeQL"}]},
+		},
+		"effective_branch_rules": {},
+	}
+
+	violations := policy.violation with input as inp
+	count(violations) == 0
+}
+
+test_violation_when_no_branch_requires_a_security_check if {
+	inp := {
+		"protected_branches": ["main"],
+		"required_status_checks": {"main": {"strict": true, "checks": [{"context": "build"}]}},
+		"effective_branch_rules": {},
+	}
+
+	violations := policy.violation with input as inp
+	count(violations) == 1
+}
