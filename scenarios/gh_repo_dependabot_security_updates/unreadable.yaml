@@ -1,0 +1,23 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-dependabot-security-updates-unreadable
+  description: GitHub shows these settings only to a credential with the permission administration
+extends: baseline
+auth:
+  - { token: limited, permissions: { administration: none } }
+state:
+  repository:
+  - key: example-org/app
+    merge:
+      security_and_analysis:
+        dependabot_security_updates:
+          status: disabled
+check:
+  id: gh_repo_dependabot_security_updates
+  outcome: not-sent
+  agent: fails
+  as: limited
+  subject:
+    organization: example-org
+    repository: app

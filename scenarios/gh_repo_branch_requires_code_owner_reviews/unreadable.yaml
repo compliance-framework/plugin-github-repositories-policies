@@ -1,0 +1,19 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-branch-requires-code-owner-reviews-unreadable
+  description: The credential may not read the rules of a branch
+extends: baseline
+faults:
+  - { kind: status, op: repos/get-branch-rules, status: 403 }
+state:
+  file:
+  - key: example-org/app/.github/CODEOWNERS
+    remove: true
+check:
+  id: gh_repo_branch_requires_code_owner_reviews
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

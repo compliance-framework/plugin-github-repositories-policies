@@ -1,0 +1,21 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-branch-dismisses-stale-approvals-unreadable
+  description: The credential may not read the rules of a branch
+extends: baseline
+faults:
+  - { kind: status, op: repos/get-branch-rules, status: 403 }
+state:
+  branch_protection:
+  - key: example-org/app/release-1
+    merge:
+      required_pull_request_reviews:
+        dismiss_stale_reviews: false
+check:
+  id: gh_repo_branch_dismisses_stale_approvals
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

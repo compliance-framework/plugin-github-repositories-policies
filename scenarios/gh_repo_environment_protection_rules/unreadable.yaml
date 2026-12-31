@@ -1,0 +1,20 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-environment-protection-rules-unreadable
+  description: The credential may not read the environments
+extends: baseline
+faults:
+  - { kind: status, op: repos/get-all-environments, status: 403 }
+state:
+  environment:
+  - key: example-org/app/staging
+    merge:
+      protection_rules: []
+check:
+  id: gh_repo_environment_protection_rules
+  outcome: skip
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

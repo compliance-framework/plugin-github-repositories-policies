@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: notes-blank
+  description: The notes of the latest release are blank
+extends: baseline
+state:
+  release:
+  - key: example-org/app/v1.4.0
+    merge:
+      body: "  \n "
+check:
+  id: gh_repo_check_latest_release_notes
+  outcome: fail
+  subject:
+    organization: example-org
+    repository: app

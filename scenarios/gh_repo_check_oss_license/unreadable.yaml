@@ -1,0 +1,23 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-check-oss-license-unreadable
+  description: The credential may not read the repositories, which come with their licences
+extends: baseline
+faults:
+  - { kind: status, op: repos/list-for-org, status: 403 }
+state:
+  repository:
+  - key: example-org/app
+    merge:
+      license:
+        key: busl-1.1
+        name: Business Source License 1.1
+        spdx_id: BUSL-1.1
+check:
+  id: gh_repo_check_oss_license
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

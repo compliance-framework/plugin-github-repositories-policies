@@ -1,0 +1,20 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-access-granted-by-teams-unreadable
+  description: The credential may not read the teams of the repository
+extends: baseline
+faults:
+  - { kind: status, op: repos/list-teams, status: 403 }
+state:
+  collaborator:
+  - key: example-org/app/bob
+    merge:
+      affiliation: direct
+check:
+  id: gh_repo_access_granted_by_teams
+  outcome: skip
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

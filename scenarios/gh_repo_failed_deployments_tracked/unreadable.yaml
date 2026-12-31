@@ -1,0 +1,19 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-failed-deployments-tracked-unreadable
+  description: The credential may not read the deployments
+extends: baseline
+faults:
+  - { kind: status, op: repos/list-deployments, status: 403 }
+state:
+  deployment_status:
+  - key: example-org/app/2/9
+    remove: true
+check:
+  id: gh_repo_failed_deployments_tracked
+  outcome: skip
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

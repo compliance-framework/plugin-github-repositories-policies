@@ -1,0 +1,41 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-sbom-package-licensing-complete-unreadable
+  description: GitHub has an SBOM, and refuses it
+extends: baseline
+faults:
+  - { kind: status, op: dependency-graph/fetch-sbom-report, status: 403 }
+state:
+  sbom:
+  - key: example-org/app/main
+    merge:
+      sbom:
+        packages:
+        - SPDXID: SPDXRef-lib
+          name: lib
+          versionInfo: v1.0.0
+          downloadLocation: NOASSERTION
+          filesAnalyzed: false
+          licenseConcluded: MIT
+          externalRefs:
+          - referenceCategory: PACKAGE-MANAGER
+            referenceType: purl
+            referenceLocator: pkg:golang/lib@v1.0.0
+        - SPDXID: SPDXRef-db
+          name: db
+          versionInfo: v1.0.0
+          downloadLocation: NOASSERTION
+          filesAnalyzed: false
+          licenseConcluded: NOASSERTION
+          externalRefs:
+          - referenceCategory: PACKAGE-MANAGER
+            referenceType: purl
+            referenceLocator: pkg:golang/db@v1.0.0
+check:
+  id: gh_repo_sbom_package_licensing_complete
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app
