@@ -34,7 +34,7 @@ skip_reason := "The deploy keys of the repository are unavailable (the plugin ve
 violation[{"id": "deploy_key_can_write", "remarks": sprintf("Deploy key %q can write to the repository.", [key.title])}] if {
 	not skip_reason
 	some key in _deploy_keys
-	key.read_only == false
+	key.read_only == "false"
 }
 
 title := "Deploy keys can only read the repository"
