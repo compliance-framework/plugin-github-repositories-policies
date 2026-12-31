@@ -41,9 +41,9 @@ _can_write(collaborator) if {
 	collaborator.permissions[permission] == true
 }
 
-violation[{"id": "direct_collaborator_can_write", "remarks": sprintf("Users who can write without a team: %s.", [concat(", ", _writers)])}] if {
+violation[{"id": "collaborator_can_write", "remarks": sprintf("Users who can write without a team: %s.", [concat(", ", _writers)])}] if {
 	not skip_reason
-	count(_writers) == 0
+	count(_writers) > 0
 }
 
 title := "Write access to the repository is given through teams"

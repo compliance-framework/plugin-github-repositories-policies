@@ -6,7 +6,7 @@ _user(permissions) := {"login": "alice", "permissions": permissions}
 
 test_violate_when_user_can_push if {
 	some v, _ in policy.violation with input as {"collaborators": [_user({"pull": true, "push": true, "admin": false})]}
-	v.id == "direct_collaborator_can_write"
+	v.id == "collaborator_can_write"
 }
 
 test_violate_when_user_is_admin if {
