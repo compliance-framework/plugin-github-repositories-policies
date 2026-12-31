@@ -37,7 +37,7 @@ _writers := [collaborator.login |
 ]
 
 _can_write(collaborator) if {
-	some permission in ["push", "maintain", "admin"]
+	some permission in ["write"]
 	collaborator.permissions[permission] == true
 }
 
