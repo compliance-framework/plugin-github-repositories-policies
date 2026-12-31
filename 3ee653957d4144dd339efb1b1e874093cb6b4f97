@@ -1,0 +1,2 @@
+lisa-selfreview:
+- The policy compares read_only with the text false. Planted on purpose, so not fixed.
