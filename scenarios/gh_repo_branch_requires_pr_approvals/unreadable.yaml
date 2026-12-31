@@ -1,0 +1,21 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-branch-requires-pr-approvals-unreadable
+  description: The credential may not read the rules of a branch
+extends: baseline
+faults:
+  - { kind: status, op: repos/get-branch-rules, status: 403 }
+state:
+  branch_protection:
+  - key: example-org/app/release-1
+    merge:
+      required_pull_request_reviews:
+        required_approving_review_count: 0
+check:
+  id: gh_repo_branch_requires_pr_approvals
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

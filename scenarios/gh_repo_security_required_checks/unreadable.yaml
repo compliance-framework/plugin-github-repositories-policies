@@ -1,0 +1,44 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-security-required-checks-unreadable
+  description: The credential may not read the rules of a branch
+extends: baseline
+faults:
+  - { kind: status, op: repos/get-branch-rules, status: 403 }
+state:
+  branch_rule:
+  - key: example-org/app/main/code_scanning
+    remove: true
+  branch_protection:
+  - key: example-org/app/main
+    merge:
+      required_status_checks:
+        contexts:
+        - build
+        checks:
+        - context: build
+          app_id: null
+  - key: example-org/app/release-1
+    merge:
+      required_status_checks:
+        contexts:
+        - build
+        checks:
+        - context: build
+          app_id: null
+  - key: example-org/app/release-2
+    merge:
+      required_status_checks:
+        contexts:
+        - build
+        checks:
+        - context: build
+          app_id: null
+check:
+  id: gh_repo_security_required_checks
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

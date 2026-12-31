@@ -1,0 +1,16 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-sbom-exists-unreadable
+  description: GitHub has an SBOM, and refuses it
+extends: baseline
+faults:
+  - { kind: status, op: dependency-graph/fetch-sbom-report, status: 403 }
+state: {}
+check:
+  id: gh_repo_sbom_exists
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

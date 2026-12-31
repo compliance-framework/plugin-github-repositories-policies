@@ -1,0 +1,33 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-check-protected-branch-exists-unreadable
+  description: The credential may not read the branches
+extends: baseline
+faults:
+  - { kind: status, op: repos/list-branches, status: 403 }
+state:
+  branch:
+  - key: example-org/app/main
+    merge:
+      protected: false
+  - key: example-org/app/release-1
+    merge:
+      protected: false
+  - key: example-org/app/release-2
+    merge:
+      protected: false
+  branch_protection:
+  - key: example-org/app/main
+    remove: true
+  - key: example-org/app/release-1
+    remove: true
+  - key: example-org/app/release-2
+    remove: true
+check:
+  id: gh_repo_check_protected_branch_exists
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

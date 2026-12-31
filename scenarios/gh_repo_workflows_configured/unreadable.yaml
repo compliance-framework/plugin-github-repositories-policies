@@ -1,0 +1,25 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-workflows-configured-unreadable
+  description: The credential may not read the workflows
+extends: baseline
+faults:
+  - { kind: status, op: actions/list-repo-workflows, status: 403 }
+state:
+  workflow:
+  - key: example-org/app/.github/workflows/ci.yml
+    remove: true
+  - key: example-org/app/.github/workflows/security.yml
+    remove: true
+  - key: example-org/app/.github/workflows/job-1.yml
+    remove: true
+  - key: example-org/app/.github/workflows/job-2.yml
+    remove: true
+check:
+  id: gh_repo_workflows_configured
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

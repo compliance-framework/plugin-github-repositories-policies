@@ -1,0 +1,21 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-check-dependabot-pr-age-unreadable
+  description: The credential may not read the pull requests
+extends: baseline
+faults:
+  - { kind: status, op: pulls/list, status: 403 }
+state:
+  pull:
+  - key: example-org/app/2
+    merge:
+      created_at:
+        $ago: 240h
+check:
+  id: gh_repo_check_dependabot_pr_age
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app
