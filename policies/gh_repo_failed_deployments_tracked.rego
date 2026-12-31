@@ -21,7 +21,17 @@ deployments := raw_deployments if {
 title := sprintf("Are failed deployments tracked to resolution for repository %s?", [input.settings.full_name])
 description := "Failed or errored deployments must be followed by a later successful deployment to the same environment, demonstrating that the failure was remediated or rolled back."
 
+deployments_unread if {
+	raw_deployments == null
+	raw_failed_deployments == null
+}
+
+skip_reason := "Deployment data is not available, so failed deployment tracking cannot be evaluated." if {
+	deployments_unread
+}
+
 skip_reason := "Repository does not have any deployments, so failed deployment tracking cannot be evaluated." if {
+	not deployments_unread
 	count(deployments) == 0
 	count(failed_deployments) == 0
 }

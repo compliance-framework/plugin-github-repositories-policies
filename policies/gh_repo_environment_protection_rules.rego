@@ -2,7 +2,16 @@ package compliance_framework.repository_environment_protection
 
 import future.keywords.if
 
-environments := object.get(input, "environments", [])
+# [] when the repository has none. Without the field, they could not be read.
+raw_environments := object.get(input, "environments", null)
+
+environments := [] if {
+	raw_environments == null
+}
+
+environments := raw_environments if {
+	raw_environments != null
+}
 
 default environment_names := []
 
@@ -45,7 +54,12 @@ description := msg if {
 	msg := sprintf("Missing required environments: %s. Environments without protection: %s", [concat(", ", missing_environment_names), concat(", ", unprotected_environment_names)])
 }
 
+skip_reason := "Repository environment data is not available, so environment protection rules cannot be evaluated." if {
+	raw_environments == null
+}
+
 skip_reason := "Repository does not have any environments, so environment protection rules cannot be evaluated." if {
+	raw_environments != null
 	count(environments) == 0
 	environment_names == []
 }
@@ -84,6 +98,7 @@ should_check_environment(env) if {
 }
 
 violation[{"id": "environment_missing", "remarks": sprintf("Expected environment %q does not exist in repository.", [env_name])}] if {
+	raw_environments != null
 	environment_names != []
 	some env_name in environment_names
 	not environment_exists(env_name)
