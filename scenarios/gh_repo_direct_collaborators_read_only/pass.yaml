@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_repo_direct_collaborators_read_only-pass
+  description: Users have access through teams only
+extends: baseline
+# What is different from the plugin's baseline. Most policies pass on the baseline as it is, and need nothing here.
+state: {}
+check:
+  id: gh_repo_direct_collaborators_read_only
+  outcome: pass
+  subject:
+    organization: example-org
+    repository: app

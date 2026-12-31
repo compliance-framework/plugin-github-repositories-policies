@@ -238,6 +238,14 @@
         "no_workflows_configured",
         "required_workflows_missing"
       ]
+    },
+    {
+      "id": "gh_repo_direct_collaborators_read_only",
+      "package": "compliance_framework.repository_direct_collaborators_read_only",
+      "subject": "repository",
+      "violations": [
+        "direct_collaborator_can_write"
+      ]
     }
   ]
 }
