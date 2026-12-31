@@ -37,11 +37,10 @@ _writers := [collaborator.login |
 ]
 
 _can_write(collaborator) if {
-	some permission in ["push", "maintain", "admin"]
-	collaborator.permissions[permission] == true
+	collaborator.permissions.admin == true
 }
 
-violation[{"id": "collaborator_can_write", "remarks": sprintf("Users who can write without a team: %s.", [concat(", ", _writers)])}] if {
+violation[{"id": "direct_collaborator_can_write", "remarks": sprintf("Users who can write without a team: %s.", [concat(", ", _writers)])}] if {
 	not skip_reason
 	count(_writers) > 0
 }
