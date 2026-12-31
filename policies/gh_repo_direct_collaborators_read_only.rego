@@ -24,24 +24,17 @@ risk_templates := [{
 	},
 }]
 
-_collaborators := object.get(input, "collaborators", null)
-
-# The plugin gives null when it may not read the collaborators, and an empty list when there are none.
-skip_reason := "The collaborators of the repository could not be read, so their access cannot be evaluated." if {
-	not is_array(_collaborators)
-}
-
 _writers := [collaborator.login |
-	some collaborator in _collaborators
+	some collaborator in input.collaborators
 	_can_write(collaborator)
 ]
 
 _can_write(collaborator) if {
-	collaborator.permissions.admin == true
+	some permission in ["push", "maintain", "admin"]
+	collaborator.permissions[permission] == true
 }
 
 violation[{"id": "direct_collaborator_can_write", "remarks": sprintf("Users who can write without a team: %s.", [concat(", ", _writers)])}] if {
-	not skip_reason
 	count(_writers) > 0
 }
 
